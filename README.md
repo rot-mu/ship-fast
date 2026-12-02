@@ -91,7 +91,7 @@ All templates are in `skills/ship-fast/templates/` (inside the skill folder, so 
 |---|---|
 | Risky paths, hot files, standing checklist | Your standing orders (`.claude/STANDING_ORDERS.md` or `CLAUDE.md`) |
 | Model per agent | `model:` in `agents/*.md` (`haiku`, `sonnet`, `opus`, a full model id, or `inherit`) |
-| Context soft budget, lane budget, SLA, time budgets, shard count | Your standing orders (the skill's numbers are examples) |
+| Context soft budget, lane tiers, SLA, time budgets, shard count | Your standing orders (the skill's numbers are examples) |
 | Hook files and headings | `.claude/ship-fast.json` |
 | Partner rules | `skills/ship-fast/templates/partner-review-checklist.md`, `skills/ship-fast/references/partner-review.md` |
 | Report and brief format | `skills/ship-fast/templates/brief.md`, `skills/ship-fast/templates/report.md` |

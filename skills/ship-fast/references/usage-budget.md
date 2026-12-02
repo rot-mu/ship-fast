@@ -40,13 +40,15 @@ Every hand-back wakes the head at full context.
 - One recurring wake only: the watchdog, every 30 minutes (SKILL.md § 8 says how to set it up). No extra polling crons. *Why: on the source project, about 1 in 10 extra polls found anything.*
 - Monitors and watch scripts print only lines the head acts on: failures, stopped, final result. Never per-batch progress; a 15-batch deploy that prints each batch is 15 wakes.
 
-## 4. Daily lane budget
+## 4. Lane tiers (speed first)
 
-- **P0, always run:** production bugs, money or customer-facing fixes, partner reviews, owner-urgent items.
-- **P1, budgeted:** features and fixes the owner asked for.
-- **P2, only with budget left or the owner's OK:** cleanup, trims, refactors, audits, speculative work.
+Speed comes first: there is no cap on P0 or P1 builder lanes. The savings come from making each lane cheaper (sections 1-3), not from running fewer lanes.
 
-Example default: about 8 new top-tier P1/P2 lanes per day and 4 running at once; a mid-tier lane counts as half. Over budget, queue the lane in the handoff with its tier. Partners' own sessions get a smaller budget (for example 3 a day, 2 at once). "Never sit on startable work" still holds for P0.
+- **P0, launch at once, no cap:** production bugs, money or customer-facing fixes, partner reviews, owner-urgent items.
+- **P1, launch at once, no cap:** features and fixes the owner asked for. Run as many builders in parallel as the work splits into (one feature or fix per builder, clear file ownership).
+- **P2, only with the owner's OK:** cleanup, trims, refactors, audits, speculative work. Queue P2 lanes in the handoff with their tier and batch them into the owner's questions. *Why: on the source project, most low-value spend was P2 work nobody asked for; capping P1 instead cost speed on work the owner wanted.*
+
+Partners' own sessions follow the same tiers. Machine limits (local builders, emulators, memory) still apply, so heavy work goes to cloud builders.
 
 ## 5. Measure weekly
 

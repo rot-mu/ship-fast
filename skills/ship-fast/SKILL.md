@@ -127,7 +127,7 @@ Detail and measurement: `references/usage-budget.md`.
 - **Batch launches, batch wakes.** Launch related agents together so they return together. Use background agents only when the head has other work meanwhile.
 - **One watchdog, every 30 minutes**, is the only recurring wake. Set it up with a recurring prompt (for example `/loop 30m <check prompt>`, or a scheduled task) and recreate it after every restart. Each tick: gate and builder health, the ship-to-live SLA, the partner watch, credentials. *Why: a stalled process reports nothing; only a scheduled check notices silence.*
 - **Watch long jobs with scripts, not the model.** A monitor or watch script on an event stream (gate results, a pushed branch, a deploy log) that prints only on a state change, a failure or the end. *Why: every "still running" wake costs a full-context request and finds nothing.*
-- **Daily lane budget.** P0 (production bugs, money or customer-facing fixes, partner reviews, owner-urgent) always runs. P1 (owner-requested) and P2 (cleanup, refactors, speculative) draw from a daily cap; over budget, queue the lane in the handoff with its tier.
+- **Lane tiers, speed first.** No cap on P0 (production bugs, money or customer-facing fixes, partner reviews, owner-urgent) or P1 (owner-requested) lanes: launch them at once. P2 (cleanup, refactors, speculative) runs only with the owner's OK; queue it in the handoff with its tier.
 - **Terse output (optional).** A terse chat style for agent reports and status lines saves tokens. Keep code, commits, docs and anything a person reads in normal prose.
 
 ## 9. Speed: work exists → live
@@ -135,7 +135,7 @@ Detail and measurement: `references/usage-budget.md`.
 Full rules: `references/shipping-pipeline.md`.
 
 - **Cloud builders.** Run builders as their own sessions (remote or scheduled Claude Code agents, background sessions, or teammates in separate git worktrees) rather than inside the head. Each gets a brief, a branch and its own context; the head reads only the 5-line report. *Why: many builders inside the head fill its context and its machine.* Confirm every launch actually started.
-- **Many parallel builders**, one feature per branch, with clear file ownership. Cap by file collisions, the lane budget and platform limits, never at two by habit.
+- **Many parallel builders**, one feature per branch, with clear file ownership. Cap only by file collisions and platform limits, never at two by habit, and never by a daily count for P0/P1 work.
 - **Never sit on startable work.** When a lane unblocks, launch the next builder in the same tick.
 - **Land before you launch more.** While reviewed work waits to land, new builders are only fixes for a release blocker. *Why: more built-but-unshipped work is not progress.*
 - **Small fixes ship alone, the same hour**, based on main, never stacked on a slow release. *Why: one bundle's flaky gate can hold every fix in it for a day.*
@@ -170,7 +170,7 @@ Full rules: `references/owner-away-defaults.md`.
 | `references/merge-queue.md` | Queueing a reviewed branch, landing on main |
 | `references/cloud-gate.md` | Running or watching a sharded gate, known failures |
 | `references/deploy-changed-only.md` | Deploying, building an auto-deployer |
-| `references/usage-budget.md` | Context budget, lane budget, measuring usage, shadow checks |
+| `references/usage-budget.md` | Context budget, lane tiers, measuring usage, shadow checks |
 | `references/partner-review.md` | Reviewing or shipping someone else's branch |
 | `references/owner-away-defaults.md` | The owner is asleep, away or unreachable |
 | `references/destructive-ops.md` | Any `--force`, delete, bulk write, migration or backfill |

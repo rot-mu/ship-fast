@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Lane tiers replace the daily lane budget: no cap on P0 (production, money, customer-facing, partner reviews) or P1 (owner-requested) builder lanes; P2 (cleanup, refactors, speculative work) runs only with the owner's OK. Savings come from cheaper lanes, not fewer lanes.
+
 ## 0.1.0
 
 First public version.
