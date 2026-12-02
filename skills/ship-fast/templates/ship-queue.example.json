@@ -1,0 +1,8 @@
+{
+  "_comment": "Reviewed branches in landing order, each pinned to the exact commit the review passed (branch@<full 40-character sha>). Replace the placeholders. A push after review needs a re-review and a new pin.",
+  "branches": [
+    "feat/search-filters@<reviewed-sha-1>",
+    "fix/invoice-rounding@<reviewed-sha-2>",
+    "partner/<name>/export-csv@<reviewed-sha-3>"
+  ]
+}

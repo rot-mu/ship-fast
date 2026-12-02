@@ -1,0 +1,19 @@
+{
+  "name": "ship-fast",
+  "displayName": "Ship Fast",
+  "version": "0.1.0",
+  "description": "A playbook for running a software project with Claude Code: one coordinator session that builds nothing itself, tiered subagents, independent reviews, a handoff that survives /clear, a merge queue, and changed-only deploys.",
+  "author": {
+    "name": "MoosinAround"
+  },
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "subagents",
+    "code-review",
+    "merge-queue",
+    "deploy",
+    "handoff",
+    "usage"
+  ]
+}

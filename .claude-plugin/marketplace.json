@@ -1,0 +1,14 @@
+{
+  "name": "ship-fast-plugins",
+  "description": "The Ship Fast workflow pack for Claude Code: a coordinator playbook, tiered agents, templates and a session-start hook.",
+  "owner": {
+    "name": "MoosinAround"
+  },
+  "plugins": [
+    {
+      "name": "ship-fast",
+      "source": "./",
+      "description": "Coordinator playbook, tiered subagents, review and shipping discipline, handoff hook."
+    }
+  ]
+}

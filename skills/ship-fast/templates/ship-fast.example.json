@@ -1,0 +1,12 @@
+{
+  "ordersFile": ".claude/STANDING_ORDERS.md",
+  "ordersHeading": "## Standing orders",
+  "handoffFile": ".claude/HANDOFF.md",
+  "handoffMarker": "## HANDOFF",
+  "maxHandoffChars": 12000,
+  "reminders": [
+    "Load the ship-fast skill before briefing any agent.",
+    "Resume every in-flight item in the HANDOFF block before starting new work.",
+    "Run the partner watch first: unanswered comments, unreviewed branches, new pushes."
+  ]
+}
